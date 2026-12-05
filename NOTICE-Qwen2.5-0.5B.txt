@@ -1,0 +1,10 @@
+Qwen2.5-0.5B model notice
+
+Upstream model: https://huggingface.co/Qwen/Qwen2.5-0.5B
+ONNX source: https://huggingface.co/onnx-community/Qwen2.5-0.5B
+Copyright: Alibaba Cloud (Qwen team)
+License: Apache License 2.0
+
+The model is used unmodified (no fine-tuning) as a perplexity language model.
+It has been exported to ONNX and dynamically quantized to INT8. These
+changes are not representations made by the upstream authors.

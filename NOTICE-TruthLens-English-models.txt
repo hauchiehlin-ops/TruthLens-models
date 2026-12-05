@@ -1,0 +1,12 @@
+TruthLens English detector / rewrite-detector models (v1)
+
+Base model: distilbert/distilbert-base-multilingual-cased (Apache License 2.0)
+
+en_detector_commercial_int8.onnx
+  Fine-tuned on DACTYL (MIT) and MAGE (Apache License 2.0).
+
+en_adversarial_commercial_int8.onnx
+  Fine-tuned on RAID (MIT, including its 11 adversarial attacks) and DACTYL (MIT).
+
+Neither model was trained on HC3, PAN25 or NLPCC data.
+Both are exported to ONNX and dynamically quantized to INT8.
