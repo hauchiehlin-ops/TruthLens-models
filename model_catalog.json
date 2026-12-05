@@ -7,6 +7,29 @@
       "name": "AI 文字偵測器",
       "variants": [
         {
+          "id": "omnitrace-en-detector-commercial-int8",
+          "name": "英文偵測器（可商用資料・INT8）",
+          "backend": "transformer",
+          "tokenizer": "bert-wordpiece",
+          "ai_label_index": 1,
+          "languages": [
+            "en"
+          ],
+          "quant": "int8",
+          "size_bytes": 135746769,
+          "min_ram_mb": 2048,
+          "tier": "low",
+          "url": "https://github.com/hauchiehlin-ops/TruthLens-models/releases/download/v1/en_detector_commercial_int8.onnx",
+          "tokenizer_url": "https://github.com/hauchiehlin-ops/TruthLens-models/releases/download/v1/en_detector_commercial_tokenizer.json",
+          "sha256": "e872b654d9aece262aeae4b3fc48c736e5d093a7d3a94718b3e8e977b5e91a66",
+          "ai_evidence_threshold": 0.984,
+          "version": "3.0",
+          "source": "training/ DACTYL＋MAGE 微調 distilbert-base-multilingual-cased",
+          "page_url": "https://github.com/hauchiehlin-ops/TruthLens-models/releases/tag/v1",
+          "license": "基礎模型 Apache-2.0；訓練語料 DACTYL（MIT）＋MAGE（Apache-2.0），不含 HC3／PAN25／NLPCC",
+          "note": "門檻 0.984 由 dev 集 0.5% 誤報校準。同分布 test：誤報 0.3%、召回 50.1%；RAID 外部（未參與訓練）無攻擊：誤報 0.42%、召回 32.6%。只適用英文。詳見 docs/training_data_licensing.md。"
+        },
+        {
           "id": "omnitrace-zh-detector-int8",
           "name": "OmniTrace 中文偵測器（2026 生成器・INT8）",
           "backend": "transformer",
@@ -161,29 +184,6 @@
               "note": "單篇探針：逐句平均 0.41、最高 0.94，未跨過門檻。樣本數不足以作為排序依據，只供呈現。"
             }
           ]
-        },
-        {
-          "id": "omnitrace-en-detector-commercial-int8",
-          "name": "英文偵測器（可商用資料・INT8）",
-          "backend": "transformer",
-          "tokenizer": "bert-wordpiece",
-          "ai_label_index": 1,
-          "languages": [
-            "en"
-          ],
-          "quant": "int8",
-          "size_bytes": 135746769,
-          "min_ram_mb": 2048,
-          "tier": "low",
-          "url": "https://github.com/hauchiehlin-ops/TruthLens-models/releases/download/v1/en_detector_commercial_int8.onnx",
-          "tokenizer_url": "https://github.com/hauchiehlin-ops/TruthLens-models/releases/download/v1/en_detector_commercial_tokenizer.json",
-          "sha256": "e872b654d9aece262aeae4b3fc48c736e5d093a7d3a94718b3e8e977b5e91a66",
-          "ai_evidence_threshold": 0.984,
-          "version": "3.0",
-          "source": "training/ DACTYL＋MAGE 微調 distilbert-base-multilingual-cased",
-          "page_url": "https://github.com/hauchiehlin-ops/TruthLens-models/releases/tag/v1",
-          "license": "基礎模型 Apache-2.0；訓練語料 DACTYL（MIT）＋MAGE（Apache-2.0），不含 HC3／PAN25／NLPCC",
-          "note": "門檻 0.984 由 dev 集 0.5% 誤報校準。同分布 test：誤報 0.3%、召回 50.1%；RAID 外部（未參與訓練）無攻擊：誤報 0.42%、召回 32.6%。只適用英文。詳見 docs/training_data_licensing.md。"
         }
       ]
     },
