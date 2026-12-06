@@ -17,6 +17,12 @@ Only models that may be redistributed commercially are published here.
 | `en_adversarial_commercial_int8.onnx` / `en_adversarial_commercial_tokenizer.json` | English rewrite/evasion detector | Apache-2.0 base model, trained on RAID (MIT) + DACTYL (MIT) |
 | `qwen05b_ppl_int8.onnx` / `qwen05b_ppl_tokenizer.json` | Perplexity language model | Apache-2.0 (upstream `Qwen/Qwen2.5-0.5B`, not fine-tuned) |
 
+## Models (release `v2`)
+
+| File | Role | License |
+|------|------|---------|
+| `multilingual_detector_int8.onnx` (tokenizer: `v1/en_detector_commercial_tokenizer.json`) | AI-text detector for ar, de, es, fr, pt, ru | Apache-2.0 base model, trained on commercially licensed data (see `NOTICE-TruthLens-multilingual-detector.txt`) |
+
 See the `NOTICE-*.txt` files for attribution and modification notes.
 
 ## Updating the catalog

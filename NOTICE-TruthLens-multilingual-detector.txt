@@ -1,0 +1,16 @@
+TruthLens multilingual AI-text detector (v2)
+
+multilingual_detector_int8.onnx
+  Base model: distilbert/distilbert-base-multilingual-cased (Apache License 2.0)
+  Tokenizer: the base model's WordPiece tokenizer (same file as the English models in release v1)
+
+Fine-tuned on commercially licensed data only, balanced per language and per source:
+  DetectRL-X (MIT), DACTYL (MIT), MAGE (Apache License 2.0),
+  text generated locally with Qwen/Qwen2.5-1.5B-Instruct (Apache License 2.0),
+  OpenAssistant oasst1/oasst2 (Apache License 2.0), WebQA (suolyer/webqa, Apache License 2.0),
+  CSL (neuclir/csl, Apache License 2.0), Wikipedia (CC BY-SA), FineWeb-2 and WildChat (ODC-By).
+No HC3, PAN25 or NLPCC data was used.
+
+Exported to ONNX and dynamically quantized to INT8.
+The catalog declares only the languages that passed the false-positive contract:
+Arabic, German, Spanish, French, Portuguese, Russian.
