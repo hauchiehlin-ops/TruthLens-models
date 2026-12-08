@@ -1,115 +1,11 @@
 {
-  "catalog_version": "2026-12-06-r2",
-  "_comment": "隨 App 打包的預設 catalog；App 啟動時會嘗試抓遠端最新版（公開模型倉庫 TruthLens-models 的 model_catalog.json）覆蓋。variants 依品質由高至低排序。模型檔放在 TruthLens-models 的 Releases，只收可商業發行的模型。",
+  "catalog_version": "2026-12-08",
+  "_comment": "隨 App 打包的預設 catalog；App 啟動時會嘗試抓遠端最新版（公開模型倉庫 TruthLens-models 的 model_catalog.json）覆蓋。僅收錄訓練資料與權重皆無侵權疑慮且通過外部合約的模型。",
   "models": [
     {
       "role": "transformer",
       "name": "AI 文字偵測器",
-      "variants": [
-        {
-          "id": "omnitrace-en-detector-commercial-int8",
-          "name": "英文偵測器（可商用資料・INT8）",
-          "backend": "transformer",
-          "tokenizer": "bert-wordpiece",
-          "ai_label_index": 1,
-          "languages": [
-            "en"
-          ],
-          "quant": "int8",
-          "size_bytes": 135746769,
-          "min_ram_mb": 2048,
-          "tier": "low",
-          "install": "auto",
-          "url": "https://github.com/hauchiehlin-ops/TruthLens-models/releases/download/v1/en_detector_commercial_int8.onnx",
-          "tokenizer_url": "https://github.com/hauchiehlin-ops/TruthLens-models/releases/download/v1/en_detector_commercial_tokenizer.json",
-          "sha256": "e872b654d9aece262aeae4b3fc48c736e5d093a7d3a94718b3e8e977b5e91a66",
-          "ai_evidence_threshold": 0.984,
-          "version": "3.0",
-          "source": "training/ DACTYL＋MAGE 微調 distilbert-base-multilingual-cased",
-          "page_url": "https://github.com/hauchiehlin-ops/TruthLens-models/releases/tag/v1",
-          "license": "基礎模型 Apache-2.0；訓練語料 DACTYL（MIT）＋MAGE（Apache-2.0），不含 HC3／PAN25／NLPCC",
-          "note": "門檻 0.984 由 dev 集 0.5% 誤報校準。同分布 test：誤報 0.3%、召回 50.1%；RAID 外部（未參與訓練）無攻擊：誤報 0.42%、召回 32.6%。只適用英文。詳見 docs/training_data_licensing.md。"
-        },
-        {
-          "id": "aigc-detector-zhv3-int8",
-          "name": "現代中文偵測器（DeepSeek／GPT-4・INT8）",
-          "backend": "transformer",
-          "tokenizer": "bert-wordpiece",
-          "ai_label_index": 1,
-          "ai_evidence_threshold": 0.981,
-          "languages": [
-            "zh"
-          ],
-          "quant": "int8",
-          "size_bytes": 103073737,
-          "min_ram_mb": 2048,
-          "tier": "low",
-          "install": "auto",
-          "url": "https://github.com/hauchiehlin-ops/TruthLens-models/releases/download/v1/aigc_detector_zhv3_int8.onnx",
-          "tokenizer_url": "https://github.com/hauchiehlin-ops/TruthLens-models/releases/download/v1/aigc_detector_zhv3_tokenizer.json",
-          "sha256": "3fb6b2546d8d1872abaf86fca53c93e521edb8c31dd6286349698276f7ebd64f",
-          "version": "3.0-omnitrace-cal1",
-          "source": "YuchuanTian/AIGC_detector_zhv3（OmniTrace ONNX INT8 轉換與獨立固定誤報率校準）",
-          "page_url": "https://github.com/hauchiehlin-ops/TruthLens-models/releases/tag/v1",
-          "license": "Apache-2.0（上游權重授權；上游未揭露 v3 訓練資料）",
-          "note": "針對 DeepSeek-V3、GPT-4 與現代中文生成文訓練。OmniTrace 不沿用原始 0.5 門檻。投票門檻 0.981 只用可商用 dev 集（zh_commercial3）選出：dev 誤報 0.5% 選出的 0.972 在 DetectRL-X test 誤報上界 1.07%，略超 1% 合約，因此改取 dev 誤報 0.3%。外部 test 實測：DetectRL-X 誤報 0.37%（上界 0.52%）、召回 67.1%；NLPCC 誤報 0.09%（上界 0.19%）、召回 42.3%；HC3 誤報 0.08%（上界 0.23%）、召回 21.2%。相較舊門檻 0.97，召回約降 10 個百分點，換取三個外部集都守住 1% 誤報。召回仍低於 50%，中文偵測只能當作輔助證據。低於門檻只表示未取得 AI 證據，不反向投真人票。詳見 docs/training_data_licensing.md。",
-          "domains": [
-            {
-              "domain": "general",
-              "language": "zh",
-              "corpus": "DetectRL-X 中文測試集",
-              "register": "document_rewrite",
-              "ai_documents": 6000,
-              "human_documents": 6000,
-              "recall": 0.7672,
-              "fpr": 0.00867,
-              "fpr_upper_95": 0.01087,
-              "independent": false,
-              "source": "training/validation/zhtx_zhv3_detectrlx.json"
-            },
-            {
-              "domain": "general",
-              "language": "zh",
-              "corpus": "HC3 中文",
-              "register": "assistant_qa",
-              "ai_documents": 2450,
-              "human_documents": 2636,
-              "recall": 0.3135,
-              "fpr": 0.00152,
-              "fpr_upper_95": 0.00338,
-              "independent": true,
-              "source": "training/validation/zhtx_zhv3_hc3.json"
-            },
-            {
-              "domain": "general",
-              "language": "zh",
-              "corpus": "SemEval-2024 Task 8 中文",
-              "register": "mixed_web",
-              "ai_documents": 5934,
-              "human_documents": 6000,
-              "recall": 0.2735,
-              "fpr": 0.00117,
-              "fpr_upper_95": 0.00215,
-              "independent": true,
-              "source": "training/validation/external_zh_semeval_transformer_calibrated.json"
-            },
-            {
-              "domain": "academic",
-              "language": "zh",
-              "corpus": "Claude 繁中研究計畫書探針",
-              "register": "research_proposal",
-              "ai_documents": 1,
-              "human_documents": 0,
-              "recall": 0.0,
-              "fpr": null,
-              "fpr_upper_95": null,
-              "independent": true,
-              "source": "training/validation/claude_zh_academic_probe.json",
-              "note": "單篇探針：逐句平均 0.41、最高 0.94，未跨過門檻。樣本數不足以作為排序依據，只供呈現。"
-            }
-          ]
-        }
-      ]
+      "variants": []
     },
     {
       "role": "statistical",
@@ -137,7 +33,7 @@
           "version": "1.0",
           "source": "onnx-community/Qwen2.5-0.5B（onnxruntime-web 預量化建置）",
           "license": "Apache-2.0（Qwen/Qwen2.5-0.5B，未微調）",
-          "note": "HC3 實測中文 AUC 0.965、英文 0.988，取代 DistilGPT2（中文 AUC 僅 0.50，對真人文章 100% 誤判為偏 AI）。門檻已以本 INT8 產物量定，見 lib/core/detection/perplexity_calibration.dart 的 qwen05b_ppl_int8 條目。托管於公開 GitHub Releases；Web 下載會透過同源 Edge proxy 轉發以補上瀏覽器 CORS 標頭。",
+          "note": "未微調底座困惑度模型（Apache-2.0）。門檻已以本 INT8 產物量定，見 lib/core/detection/perplexity_calibration.dart 的 qwen05b_ppl_int8 條目。托管於公開 GitHub Releases；Web 下載會透過同源 Edge proxy 轉發以補上瀏覽器 CORS 標頭。",
           "runtime": {
             "position_ids": true,
             "kv_cache": {
@@ -175,32 +71,7 @@
     {
       "role": "adversarial",
       "name": "對抗式防禦（改寫偵測）",
-      "variants": [
-        {
-          "id": "omnitrace-en-adversarial-commercial-int8",
-          "name": "改寫偵測模型（可商用資料・INT8）",
-          "backend": "transformer",
-          "tokenizer": "bert-wordpiece",
-          "ai_label_index": 1,
-          "languages": [
-            "en"
-          ],
-          "quant": "int8",
-          "size_bytes": 135746769,
-          "min_ram_mb": 2048,
-          "tier": "low",
-          "install": "auto",
-          "url": "https://github.com/hauchiehlin-ops/TruthLens-models/releases/download/v1/en_adversarial_commercial_int8.onnx",
-          "tokenizer_url": "https://github.com/hauchiehlin-ops/TruthLens-models/releases/download/v1/en_adversarial_commercial_tokenizer.json",
-          "sha256": "3ac9324cdf2e82b95eb6da5ba14190403e96c8c0be68c81ddd06f84a2e64d60a",
-          "ai_evidence_threshold": 0.993,
-          "version": "2.0",
-          "source": "training/ RAID 11 種攻擊＋DACTYL CPT 對抗訓練",
-          "page_url": "https://github.com/hauchiehlin-ops/TruthLens-models/releases/tag/v1",
-          "license": "基礎模型 Apache-2.0；訓練語料 RAID（MIT）＋DACTYL（MIT），不含 HC3",
-          "note": "偵測經改寫工具洗過的英文 AI 文本。門檻 0.993 由 dev 集 0.5% 誤報校準；RAID test：誤報 0.6%、召回 52.5%。詳見 docs/training_data_licensing.md。"
-        }
-      ]
+      "variants": []
     }
   ]
 }
