@@ -1,6 +1,6 @@
 {
-  "catalog_version": "2026-12-13",
-  "_comment": "Truth-Lens 遠端模型目錄（選項 B 首版保守型上線：100% 無侵權乾淨權重，全外部測試集嚴格守住真人誤報上界 u95 ≤ 1.0%）；待選項 A 升級模型通過 50% 召回合約後將直接透過遠端目錄無縫熱更新替換。",
+  "catalog_version": "2026-12-13-r6a",
+  "_comment": "Truth-Lens 遠端模型目錄（v2.1：中文原地升級為 R6A RoBERTa-WWM-Ext 低誤報專精版，全外部集嚴格守住 u95 ≤ 1.0%，三集平均召回提升至 39.0%）；英文與對抗模型維持現有已安裝版本不重複下載。",
   "models": [
     {
       "role": "transformer",
@@ -8,7 +8,7 @@
       "variants": [
         {
           "id": "truthlens-zh-clean-r4-int8",
-          "name": "中文 AI 文字偵測器（無侵權保守版・INT8）",
+          "name": "中文 AI 文字偵測器（無侵權強化版 R6A・INT8）",
           "backend": "transformer",
           "tokenizer": "bert-wordpiece",
           "languages": [
@@ -19,16 +19,16 @@
           "min_ram_mb": 2048,
           "tier": "low",
           "install": "auto",
-          "url": "https://github.com/hauchiehlin-ops/TruthLens-models/releases/download/v2-clean-conservative/truthlens_zh_clean_r4_int8.onnx",
-          "tokenizer_url": "https://github.com/hauchiehlin-ops/TruthLens-models/releases/download/v2-clean-conservative/truthlens_zh_clean_r4_tokenizer.json",
-          "page_url": "https://github.com/hauchiehlin-ops/TruthLens-models/releases/tag/v2-clean-conservative",
-          "sha256": "0321c42842441b9b64c982bddd69c3b100f199cc91f7094a03de3d19ed396f31",
-          "version": "2.0.0-r4-conservative",
-          "source": "Truth-Lens 乾淨重訓（google-bert/bert-base-chinese + 2022 前多語域公開語料 + Apache-2.0 30B/24B/8B 開源 A-gen）",
+          "url": "https://github.com/hauchiehlin-ops/TruthLens-models/releases/download/v2.1-r6a-zh/truthlens_zh_clean_r6a_int8.onnx",
+          "tokenizer_url": "https://github.com/hauchiehlin-ops/TruthLens-models/releases/download/v2.1-r6a-zh/truthlens_zh_clean_r6a_tokenizer.json",
+          "page_url": "https://github.com/hauchiehlin-ops/TruthLens-models/releases/tag/v2.1-r6a-zh",
+          "sha256": "fa1596c6feb91efea6f2de10525cc4f6a165e6b43b7a94a7e7c6d5a63945be09",
+          "version": "2.1.0-r6a",
+          "source": "Truth-Lens 乾淨重訓（hfl/chinese-roberta-wwm-ext + 2022 前多語域公開語料 + 開源權重／DeepSeek 官方 API A-gen + 低誤報專精損失）",
           "license": "Apache-2.0（權重與訓練流程可商業發行）",
           "ai_label_index": 1,
-          "ai_evidence_threshold": 0.965226,
-          "note": "首版高精準保守型（dev@0.25% 門檻 p=0.9652）：全外部集嚴格守住真人誤報上界 u95 ≤ 1.0%（DetectRL-X 0.50%、NLPCC 0.40%、HC3 0.94%），偏保守少誤判；高召回升級版將透過熱更新無縫替換。",
+          "ai_evidence_threshold": 0.842299,
+          "note": "R6A 強化版（dev@0.80% 門檻 p=0.8423）：全三集嚴格守住真人誤報上界 u95 ≤ 1.0%（DetectRL-X 0.68%、NLPCC 0.40%、HC3 0.94%），三集實測召回大幅提升至 30.5% / 39.9% / 46.7%（平均 39.0%）。",
           "domains": [
             {
               "domain": "general",
@@ -37,11 +37,11 @@
               "register": "multi_model_news_essay",
               "ai_documents": 1500,
               "human_documents": 1500,
-              "recall": 0.2073,
-              "fpr": 0.002,
-              "fpr_upper_95": 0.00501,
+              "recall": 0.3053,
+              "fpr": 0.00333,
+              "fpr_upper_95": 0.00683,
               "independent": true,
-              "source": "training/validation/r4_zh_bert_results.json (dev_0.0025)"
+              "source": "training/validation/r6a_zh_en_results.json (dev_0.008)"
             },
             {
               "domain": "creative",
@@ -50,11 +50,11 @@
               "register": "essay_prose",
               "ai_documents": 1500,
               "human_documents": 1500,
-              "recall": 0.3667,
+              "recall": 0.3993,
               "fpr": 0.00133,
               "fpr_upper_95": 0.00402,
               "independent": true,
-              "source": "training/validation/r4_zh_bert_results.json (dev_0.0025)"
+              "source": "training/validation/r6a_zh_en_results.json (dev_0.008)"
             },
             {
               "domain": "general",
@@ -63,11 +63,11 @@
               "register": "assistant_qa",
               "ai_documents": 1500,
               "human_documents": 1500,
-              "recall": 0.362,
+              "recall": 0.4667,
               "fpr": 0.00533,
               "fpr_upper_95": 0.00944,
               "independent": true,
-              "source": "training/validation/r4_zh_bert_results.json (dev_0.0025)"
+              "source": "training/validation/r6a_zh_en_results.json (dev_0.008)"
             }
           ]
         },
