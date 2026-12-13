@@ -1,11 +1,129 @@
 {
-  "catalog_version": "2026-12-08",
-  "_comment": "隨 App 打包的預設 catalog；App 啟動時會嘗試抓遠端最新版（公開模型倉庫 TruthLens-models 的 model_catalog.json）覆蓋。僅收錄訓練資料與權重皆無侵權疑慮且通過外部合約的模型。",
+  "catalog_version": "2026-12-13",
+  "_comment": "Truth-Lens 遠端模型目錄（選項 B 首版保守型上線：100% 無侵權乾淨權重，全外部測試集嚴格守住真人誤報上界 u95 ≤ 1.0%）；待選項 A 升級模型通過 50% 召回合約後將直接透過遠端目錄無縫熱更新替換。",
   "models": [
     {
       "role": "transformer",
       "name": "AI 文字偵測器",
-      "variants": []
+      "variants": [
+        {
+          "id": "truthlens-zh-clean-r4-int8",
+          "name": "中文 AI 文字偵測器（無侵權保守版・INT8）",
+          "backend": "transformer",
+          "tokenizer": "bert-wordpiece",
+          "languages": [
+            "zh"
+          ],
+          "quant": "int8",
+          "size_bytes": 103073737,
+          "min_ram_mb": 2048,
+          "tier": "low",
+          "install": "auto",
+          "url": "https://github.com/hauchiehlin-ops/TruthLens-models/releases/download/v2-clean-conservative/truthlens_zh_clean_r4_int8.onnx",
+          "tokenizer_url": "https://github.com/hauchiehlin-ops/TruthLens-models/releases/download/v2-clean-conservative/truthlens_zh_clean_r4_tokenizer.json",
+          "page_url": "https://github.com/hauchiehlin-ops/TruthLens-models/releases/tag/v2-clean-conservative",
+          "sha256": "0321c42842441b9b64c982bddd69c3b100f199cc91f7094a03de3d19ed396f31",
+          "version": "2.0.0-r4-conservative",
+          "source": "Truth-Lens 乾淨重訓（google-bert/bert-base-chinese + 2022 前多語域公開語料 + Apache-2.0 30B/24B/8B 開源 A-gen）",
+          "license": "Apache-2.0（權重與訓練流程可商業發行）",
+          "ai_label_index": 1,
+          "ai_evidence_threshold": 0.965226,
+          "note": "首版高精準保守型（dev@0.25% 門檻 p=0.9652）：全外部集嚴格守住真人誤報上界 u95 ≤ 1.0%（DetectRL-X 0.50%、NLPCC 0.40%、HC3 0.94%），偏保守少誤判；高召回升級版將透過熱更新無縫替換。",
+          "domains": [
+            {
+              "domain": "general",
+              "language": "zh",
+              "corpus": "DetectRL-X-zh",
+              "register": "multi_model_news_essay",
+              "ai_documents": 1500,
+              "human_documents": 1500,
+              "recall": 0.2073,
+              "fpr": 0.002,
+              "fpr_upper_95": 0.00501,
+              "independent": true,
+              "source": "training/validation/r4_zh_bert_results.json (dev_0.0025)"
+            },
+            {
+              "domain": "creative",
+              "language": "zh",
+              "corpus": "NLPCC-2025",
+              "register": "essay_prose",
+              "ai_documents": 1500,
+              "human_documents": 1500,
+              "recall": 0.3667,
+              "fpr": 0.00133,
+              "fpr_upper_95": 0.00402,
+              "independent": true,
+              "source": "training/validation/r4_zh_bert_results.json (dev_0.0025)"
+            },
+            {
+              "domain": "general",
+              "language": "zh",
+              "corpus": "HC3-Chinese",
+              "register": "assistant_qa",
+              "ai_documents": 1500,
+              "human_documents": 1500,
+              "recall": 0.362,
+              "fpr": 0.00533,
+              "fpr_upper_95": 0.00944,
+              "independent": true,
+              "source": "training/validation/r4_zh_bert_results.json (dev_0.0025)"
+            }
+          ]
+        },
+        {
+          "id": "truthlens-en-clean-r5b-int8",
+          "name": "英文 AI 文字偵測器（無侵權保守版・INT8）",
+          "backend": "transformer",
+          "tokenizer": "roberta-bpe",
+          "languages": [
+            "en"
+          ],
+          "quant": "int8",
+          "size_bytes": 125464274,
+          "min_ram_mb": 2048,
+          "tier": "low",
+          "install": "auto",
+          "url": "https://github.com/hauchiehlin-ops/TruthLens-models/releases/download/v2-clean-conservative/truthlens_en_clean_r5b_int8.onnx",
+          "tokenizer_url": "https://github.com/hauchiehlin-ops/TruthLens-models/releases/download/v2-clean-conservative/truthlens_en_clean_r5b_tokenizer.json",
+          "page_url": "https://github.com/hauchiehlin-ops/TruthLens-models/releases/tag/v2-clean-conservative",
+          "sha256": "557dced166d32e7bec6253defbe458ea7470a45b2509e17e174c25ff28335dc9",
+          "version": "2.0.0-r5b-conservative",
+          "source": "Truth-Lens 乾淨重訓（FacebookAI/roberta-base + 2022 前公開語料 + 開源權重／DeepSeek 官方 API A-gen）",
+          "license": "MIT（底座 RoBERTa + 可商業發行訓練語料）",
+          "ai_label_index": 1,
+          "ai_evidence_threshold": 0.985806,
+          "note": "首版高精準保守型（dev@0.50% 門檻 p=0.9858）：全外部集嚴格守住真人誤報上界 u95 ≤ 1.0%（DACTYL+MAGE 0.94%、RAID-none 0.59%），偏保守少誤判；高召回升級版將透過熱更新無縫替換。",
+          "domains": [
+            {
+              "domain": "general",
+              "language": "en",
+              "corpus": "DACTYL+MAGE",
+              "register": "multi_domain_en",
+              "ai_documents": 1500,
+              "human_documents": 1500,
+              "recall": 0.2793,
+              "fpr": 0.00533,
+              "fpr_upper_95": 0.00944,
+              "independent": true,
+              "source": "training/validation/r5b_zh_en_results.json (dev_0.005)"
+            },
+            {
+              "domain": "general",
+              "language": "en",
+              "corpus": "RAID-none",
+              "register": "multi_model_en",
+              "ai_documents": 1500,
+              "human_documents": 1500,
+              "recall": 0.23,
+              "fpr": 0.00267,
+              "fpr_upper_95": 0.00593,
+              "independent": true,
+              "source": "training/validation/r5b_zh_en_results.json (dev_0.005)"
+            }
+          ]
+        }
+      ]
     },
     {
       "role": "statistical",
@@ -71,7 +189,47 @@
     {
       "role": "adversarial",
       "name": "對抗式防禦（改寫偵測）",
-      "variants": []
+      "variants": [
+        {
+          "id": "truthlens-en-adv-clean-r3-int8",
+          "name": "對抗式改寫偵測模型（英文無侵權保守版・INT8）",
+          "backend": "transformer",
+          "tokenizer": "roberta-bpe",
+          "languages": [
+            "en"
+          ],
+          "quant": "int8",
+          "size_bytes": 125464275,
+          "min_ram_mb": 2048,
+          "tier": "low",
+          "install": "auto",
+          "url": "https://github.com/hauchiehlin-ops/TruthLens-models/releases/download/v2-clean-conservative/truthlens_en_adv_clean_r3_int8.onnx",
+          "tokenizer_url": "https://github.com/hauchiehlin-ops/TruthLens-models/releases/download/v2-clean-conservative/truthlens_en_adv_clean_r3_tokenizer.json",
+          "page_url": "https://github.com/hauchiehlin-ops/TruthLens-models/releases/tag/v2-clean-conservative",
+          "sha256": "c06bd96726c7f5959c33cf3493e33403b178ce499d8836f1e076115524c55bb9",
+          "version": "2.0.0-r3-conservative",
+          "source": "Truth-Lens 乾淨重訓（FacebookAI/roberta-base + 改寫攻擊資料增強）",
+          "license": "MIT（底座 RoBERTa + 可商業發行訓練語料）",
+          "ai_label_index": 1,
+          "ai_evidence_threshold": 0.999748,
+          "note": "首版高精準保守型（dev@0.50% 門檻 p=0.9997）：RAID 改寫攻擊集守住真人誤報上界 u95=0.86% ≤ 1.0%，召回 13.8%；後續將透過熱更新升級。",
+          "domains": [
+            {
+              "domain": "general",
+              "language": "en",
+              "corpus": "RAID-attacked",
+              "register": "paraphrase_evasion",
+              "ai_documents": 1500,
+              "human_documents": 1500,
+              "recall": 0.138,
+              "fpr": 0.00467,
+              "fpr_upper_95": 0.00858,
+              "independent": true,
+              "source": "training/validation/r3_en_multi_contract_results.json (dev_0.005)"
+            }
+          ]
+        }
+      ]
     }
   ]
 }
