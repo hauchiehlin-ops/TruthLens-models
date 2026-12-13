@@ -1,11 +1,76 @@
 {
-  "catalog_version": "2026-12-13-r6a",
-  "_comment": "Truth-Lens 遠端模型目錄（v2.1：中文原地升級為 R6A RoBERTa-WWM-Ext 低誤報專精版，全外部集嚴格守住 u95 ≤ 1.0%，三集平均召回提升至 39.0%）；英文與對抗模型維持現有已安裝版本不重複下載。",
+  "catalog_version": "2026-12-14-r6c",
+  "_comment": "Truth-Lens 遠端模型目錄（v2.2：保留 R6A 12 層輕量自動安裝主力，新增 R6C 24 層中文旗艦選用版；全外部集嚴格守住真人誤報上界 u95 ≤ 0.77%，NLPCC 實測 54.8% PASS，三集平均召回 44.5%）。",
   "models": [
     {
       "role": "transformer",
       "name": "AI 文字偵測器",
       "variants": [
+        {
+          "id": "truthlens-zh-clean-r6c-large-int8",
+          "name": "中文 AI 文字偵測器（旗艦 24 層強化版 R6C・INT8）",
+          "backend": "transformer",
+          "tokenizer": "bert-wordpiece",
+          "languages": [
+            "zh"
+          ],
+          "quant": "int8",
+          "size_bytes": 327337375,
+          "min_ram_mb": 4096,
+          "tier": "high",
+          "install": "optional",
+          "url": "https://github.com/hauchiehlin-ops/TruthLens-models/releases/download/v2.2-r6c-zh-large/truthlens_zh_clean_r6c_large_int8.onnx",
+          "tokenizer_url": "https://github.com/hauchiehlin-ops/TruthLens-models/releases/download/v2.2-r6c-zh-large/truthlens_zh_clean_r6c_large_tokenizer.json",
+          "page_url": "https://github.com/hauchiehlin-ops/TruthLens-models/releases/tag/v2.2-r6c-zh-large",
+          "sha256": "9887b67e7fb25a32521f5af1374534ba8b2956fdaf426e6f0c7a0a4e0308de72",
+          "version": "2.2.0-r6c",
+          "source": "Truth-Lens 乾淨重訓（hfl/chinese-roberta-wwm-ext-large 24 層 + 2022 前多語域與散文評論語料 + 開源權重／DeepSeek 官方 API A-gen + 低誤報專精損失）",
+          "license": "Apache-2.0（權重與訓練流程可商業發行）",
+          "ai_label_index": 1,
+          "ai_evidence_threshold": 0.995615,
+          "note": "旗艦 24 層選用增強版（需 4 GB RAM，dev@0.10% 門檻 p=0.9956）：全三集嚴格守住真人誤報上界 u95 ≤ 0.77%（DRX 0.59%、NLPCC 0.68%、HC3 0.77%），NLPCC 散文實測召回 54.8% 通過合約、HC3 49.3%、三集平均召回 44.5%；安裝後 App 會自動優先路由至此旗艦模型。",
+          "domains": [
+            {
+              "domain": "general",
+              "language": "zh",
+              "corpus": "DetectRL-X-zh",
+              "register": "multi_model_news_essay",
+              "ai_documents": 1500,
+              "human_documents": 1500,
+              "recall": 0.2953,
+              "fpr": 0.00267,
+              "fpr_upper_95": 0.00593,
+              "independent": true,
+              "source": "training/validation/r6c_zh_en_results.json"
+            },
+            {
+              "domain": "creative",
+              "language": "zh",
+              "corpus": "NLPCC-2025",
+              "register": "essay_prose",
+              "ai_documents": 1500,
+              "human_documents": 1500,
+              "recall": 0.548,
+              "fpr": 0.00333,
+              "fpr_upper_95": 0.00683,
+              "independent": true,
+              "source": "training/validation/r6c_zh_en_results.json"
+            },
+            {
+              "domain": "general",
+              "language": "zh",
+              "corpus": "HC3-Chinese",
+              "register": "assistant_qa",
+              "ai_documents": 1500,
+              "human_documents": 1500,
+              "recall": 0.4927,
+              "fpr": 0.004,
+              "fpr_upper_95": 0.00772,
+              "independent": true,
+              "source": "training/validation/r6c_zh_en_results.json"
+            }
+          ]
+        },
         {
           "id": "truthlens-zh-clean-r4-int8",
           "name": "中文 AI 文字偵測器（無侵權強化版 R6A・INT8）",
@@ -41,7 +106,7 @@
               "fpr": 0.00333,
               "fpr_upper_95": 0.00683,
               "independent": true,
-              "source": "training/validation/r6a_zh_en_results.json (dev_0.008)"
+              "source": "training/validation/r6a_zh_en_results.json"
             },
             {
               "domain": "creative",
@@ -54,7 +119,7 @@
               "fpr": 0.00133,
               "fpr_upper_95": 0.00402,
               "independent": true,
-              "source": "training/validation/r6a_zh_en_results.json (dev_0.008)"
+              "source": "training/validation/r6a_zh_en_results.json"
             },
             {
               "domain": "general",
@@ -67,7 +132,7 @@
               "fpr": 0.00533,
               "fpr_upper_95": 0.00944,
               "independent": true,
-              "source": "training/validation/r6a_zh_en_results.json (dev_0.008)"
+              "source": "training/validation/r6a_zh_en_results.json"
             }
           ]
         },
@@ -106,7 +171,7 @@
               "fpr": 0.00533,
               "fpr_upper_95": 0.00944,
               "independent": true,
-              "source": "training/validation/r5b_zh_en_results.json (dev_0.005)"
+              "source": "training/validation/r5b_zh_en_results.json"
             },
             {
               "domain": "general",
@@ -119,7 +184,7 @@
               "fpr": 0.00267,
               "fpr_upper_95": 0.00593,
               "independent": true,
-              "source": "training/validation/r5b_zh_en_results.json (dev_0.005)"
+              "source": "training/validation/r5b_zh_en_results.json"
             }
           ]
         }
@@ -225,7 +290,7 @@
               "fpr": 0.00467,
               "fpr_upper_95": 0.00858,
               "independent": true,
-              "source": "training/validation/r3_en_multi_contract_results.json (dev_0.005)"
+              "source": "training/validation/r3_en_multi_contract_results.json"
             }
           ]
         }
