@@ -1,6 +1,6 @@
 {
-  "catalog_version": "2026-12-14-r6c",
-  "_comment": "Truth-Lens 遠端模型目錄（v2.2：保留 R6A 12 層輕量自動安裝主力，新增 R6C 24 層中文旗艦選用版；全外部集嚴格守住真人誤報上界 u95 ≤ 0.77%，NLPCC 實測 54.8% PASS，三集平均召回 44.5%）。",
+  "catalog_version": "2026-12-14-r7b",
+  "_comment": "Truth-Lens 遠端模型目錄（v2.3：含 R6C 24 層中文旗艦選用版、R6A 中文輕量主力、R5B 英文主力、全新 R7B 中文對抗改寫偵測模型與 R3 英文對抗模型，全目錄外部誤報上界 u95 ≤ 1.0% 且皆附完整 SHA-256）。",
   "models": [
     {
       "role": "transformer",
@@ -236,14 +236,14 @@
             "multi"
           ],
           "quant": "int8",
-          "size_bytes": 82000000,
+          "size_bytes": 83502375,
           "min_ram_mb": 2048,
           "tier": "low",
           "install": "auto",
           "url": "https://huggingface.co/Xenova/distilgpt2/resolve/main/onnx/decoder_model_quantized.onnx",
           "tokenizer_url": "https://huggingface.co/Xenova/distilgpt2/resolve/main/tokenizer.json",
           "page_url": "https://huggingface.co/Xenova/distilgpt2",
-          "sha256": null,
+          "sha256": "1d3ab4d7e08ca9b8ea9a42dda13a05b7ff0f1b0c9bdc4f6eba27e7f0ceff8431",
           "version": "1.0",
           "source": "distilbert/distilgpt2",
           "license": "Apache-2.0（distilbert/distilgpt2，未微調）",
@@ -255,6 +255,71 @@
       "role": "adversarial",
       "name": "對抗式防禦（改寫偵測）",
       "variants": [
+        {
+          "id": "truthlens-zh-adv-clean-r7b-int8",
+          "name": "對抗式改寫偵測模型（中文無侵權 R7B・INT8）",
+          "backend": "transformer",
+          "tokenizer": "bert-wordpiece",
+          "languages": [
+            "zh"
+          ],
+          "quant": "int8",
+          "size_bytes": 103073737,
+          "min_ram_mb": 2048,
+          "tier": "low",
+          "install": "auto",
+          "url": "https://github.com/hauchiehlin-ops/TruthLens-models/releases/download/v2.3-r7b-zh-adv/truthlens_zh_adv_clean_r7b_int8.onnx",
+          "tokenizer_url": "https://github.com/hauchiehlin-ops/TruthLens-models/releases/download/v2.3-r7b-zh-adv/truthlens_zh_adv_clean_r7b_tokenizer.json",
+          "page_url": "https://github.com/hauchiehlin-ops/TruthLens-models/releases/tag/v2.3-r7b-zh-adv",
+          "sha256": "d2007dc54efaf9e44978e62fb7ae56c7def293999a3a51eb74a2611f6b9bc5c6",
+          "version": "2.3.0-r7b",
+          "source": "Truth-Lens 乾淨重訓（hfl/chinese-roberta-wwm-ext + 2022 前多語域與散文評論語料 + 對稱中文洗滌改寫增強 + 低誤報專精損失）",
+          "license": "Apache-2.0（權重與訓練流程可商業發行）",
+          "ai_label_index": 1,
+          "ai_evidence_threshold": 0.740904,
+          "note": "中文對抗式改寫偵測（dev@0.30% 校準門檻 p=0.7409）：洗滌改寫攻擊與原文 6 集外部測試全部守住真人誤報上界 u95 ≤ 0.94%，抗洗滌改寫三集平均召回 29.0%（NLPCC 洗滌版 40.1%、HC3 洗滌版 34.6%）。",
+          "domains": [
+            {
+              "domain": "general",
+              "language": "zh",
+              "corpus": "DetectRL-X-zh-laundered",
+              "register": "paraphrase_evasion",
+              "ai_documents": 1500,
+              "human_documents": 1500,
+              "recall": 0.1227,
+              "fpr": 0.00067,
+              "fpr_upper_95": 0.00298,
+              "independent": true,
+              "source": "training/validation/r7b_zh_adv_results.json"
+            },
+            {
+              "domain": "creative",
+              "language": "zh",
+              "corpus": "NLPCC-2025-laundered",
+              "register": "paraphrase_evasion",
+              "ai_documents": 1500,
+              "human_documents": 1500,
+              "recall": 0.4013,
+              "fpr": 0.00333,
+              "fpr_upper_95": 0.00683,
+              "independent": true,
+              "source": "training/validation/r7b_zh_adv_results.json"
+            },
+            {
+              "domain": "general",
+              "language": "zh",
+              "corpus": "HC3-Chinese-laundered",
+              "register": "paraphrase_evasion",
+              "ai_documents": 1500,
+              "human_documents": 1500,
+              "recall": 0.346,
+              "fpr": 0.0,
+              "fpr_upper_95": 0.0018,
+              "independent": true,
+              "source": "training/validation/r7b_zh_adv_results.json"
+            }
+          ]
+        },
         {
           "id": "truthlens-en-adv-clean-r3-int8",
           "name": "對抗式改寫偵測模型（英文無侵權保守版・INT8）",
