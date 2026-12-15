@@ -1,6 +1,6 @@
 {
-  "catalog_version": "2026-12-14-r7b",
-  "_comment": "Truth-Lens 遠端模型目錄（v2.3：含 R6C 24 層中文旗艦選用版、R6A 中文輕量主力、R5B 英文主力、全新 R7B 中文對抗改寫偵測模型與 R3 英文對抗模型，全目錄外部誤報上界 u95 ≤ 1.0% 且皆附完整 SHA-256）。",
+  "catalog_version": "2026-12-15-v3-384tok",
+  "_comment": "Truth-Lens 模型目錄 v3.0（384-token 長上下文世代）：中文旗艦 24 層 R9B（三集平均 55.8%、u95 ≤ 0.86%）、中文輕量 12 層 R8D（三集平均 46.9%、u95 ≤ 0.94%）、英文 12 層 R9A（雙集平均 25.7%、u95 ≤ 0.86%）、以及中／英對抗改寫偵測與雙困惑度模型；全目錄 100% 無侵權且皆附 SHA-256。",
   "models": [
     {
       "role": "transformer",
@@ -8,7 +8,7 @@
       "variants": [
         {
           "id": "truthlens-zh-clean-r6c-large-int8",
-          "name": "中文 AI 文字偵測器（旗艦 24 層強化版 R6C・INT8）",
+          "name": "中文 AI 文字偵測器（旗艦 24 層長上下文 R9B・INT8）",
           "backend": "transformer",
           "tokenizer": "bert-wordpiece",
           "languages": [
@@ -19,16 +19,17 @@
           "min_ram_mb": 4096,
           "tier": "high",
           "install": "optional",
-          "url": "https://github.com/hauchiehlin-ops/TruthLens-models/releases/download/v2.2-r6c-zh-large/truthlens_zh_clean_r6c_large_int8.onnx",
-          "tokenizer_url": "https://github.com/hauchiehlin-ops/TruthLens-models/releases/download/v2.2-r6c-zh-large/truthlens_zh_clean_r6c_large_tokenizer.json",
-          "page_url": "https://github.com/hauchiehlin-ops/TruthLens-models/releases/tag/v2.2-r6c-zh-large",
-          "sha256": "9887b67e7fb25a32521f5af1374534ba8b2956fdaf426e6f0c7a0a4e0308de72",
-          "version": "2.2.0-r6c",
-          "source": "Truth-Lens 乾淨重訓（hfl/chinese-roberta-wwm-ext-large 24 層 + 2022 前多語域與散文評論語料 + 開源權重／DeepSeek 官方 API A-gen + 低誤報專精損失）",
+          "max_length": 384,
+          "url": "https://github.com/hauchiehlin-ops/TruthLens-models/releases/download/v3.0-384tok/truthlens_zh_clean_r9b_384_int8.onnx",
+          "tokenizer_url": "https://github.com/hauchiehlin-ops/TruthLens-models/releases/download/v3.0-384tok/truthlens_zh_clean_r9b_384_tokenizer.json",
+          "page_url": "https://github.com/hauchiehlin-ops/TruthLens-models/releases/tag/v3.0-384tok",
+          "sha256": "653f59e86c8bb36ca6b5bca71448a8ee3f8c6bc5c7c94a812e691ad1f96caf17",
+          "version": "3.0.0-r9b-384",
+          "source": "Truth-Lens 乾淨重訓（hfl/chinese-roberta-wwm-ext-large 24 層 × 384-tok + 2022 前多語域散文語料 + DeepSeek 官方 API A-gen + 低誤報專精損失）",
           "license": "Apache-2.0（權重與訓練流程可商業發行）",
           "ai_label_index": 1,
-          "ai_evidence_threshold": 0.995615,
-          "note": "旗艦 24 層選用增強版（需 4 GB RAM，dev@0.10% 門檻 p=0.9956）：全三集嚴格守住真人誤報上界 u95 ≤ 0.77%（DRX 0.59%、NLPCC 0.68%、HC3 0.77%），NLPCC 散文實測召回 54.8% 通過合約、HC3 49.3%、三集平均召回 44.5%；安裝後 App 會自動優先路由至此旗艦模型。",
+          "ai_evidence_threshold": 0.99622,
+          "note": "旗艦 24 層 384-token 長上下文版（需 4 GB RAM，dev@0.20% 門檻 p=0.9962）：全三集嚴格守住真人誤報上界 u95 ≤ 0.86%（DRX 0.30%、NLPCC 0.86%、HC3 0.40%），三集實測召回高達 47.0% / 62.3% / 58.0%（平均 55.8%）。",
           "domains": [
             {
               "domain": "general",
@@ -37,11 +38,11 @@
               "register": "multi_model_news_essay",
               "ai_documents": 1500,
               "human_documents": 1500,
-              "recall": 0.2953,
-              "fpr": 0.00267,
-              "fpr_upper_95": 0.00593,
+              "recall": 0.47,
+              "fpr": 0.00067,
+              "fpr_upper_95": 0.00298,
               "independent": true,
-              "source": "training/validation/r6c_zh_en_results.json"
+              "source": "training/validation/r9b_zh_en_results.json"
             },
             {
               "domain": "creative",
@@ -50,11 +51,11 @@
               "register": "essay_prose",
               "ai_documents": 1500,
               "human_documents": 1500,
-              "recall": 0.548,
-              "fpr": 0.00333,
-              "fpr_upper_95": 0.00683,
+              "recall": 0.6233,
+              "fpr": 0.00467,
+              "fpr_upper_95": 0.00858,
               "independent": true,
-              "source": "training/validation/r6c_zh_en_results.json"
+              "source": "training/validation/r9b_zh_en_results.json"
             },
             {
               "domain": "general",
@@ -63,17 +64,17 @@
               "register": "assistant_qa",
               "ai_documents": 1500,
               "human_documents": 1500,
-              "recall": 0.4927,
-              "fpr": 0.004,
-              "fpr_upper_95": 0.00772,
+              "recall": 0.58,
+              "fpr": 0.00133,
+              "fpr_upper_95": 0.00402,
               "independent": true,
-              "source": "training/validation/r6c_zh_en_results.json"
+              "source": "training/validation/r9b_zh_en_results.json"
             }
           ]
         },
         {
           "id": "truthlens-zh-clean-r4-int8",
-          "name": "中文 AI 文字偵測器（無侵權強化版 R6A・INT8）",
+          "name": "中文 AI 文字偵測器（輕量長上下文 R8D・INT8）",
           "backend": "transformer",
           "tokenizer": "bert-wordpiece",
           "languages": [
@@ -84,16 +85,17 @@
           "min_ram_mb": 2048,
           "tier": "low",
           "install": "auto",
-          "url": "https://github.com/hauchiehlin-ops/TruthLens-models/releases/download/v2.1-r6a-zh/truthlens_zh_clean_r6a_int8.onnx",
-          "tokenizer_url": "https://github.com/hauchiehlin-ops/TruthLens-models/releases/download/v2.1-r6a-zh/truthlens_zh_clean_r6a_tokenizer.json",
-          "page_url": "https://github.com/hauchiehlin-ops/TruthLens-models/releases/tag/v2.1-r6a-zh",
-          "sha256": "fa1596c6feb91efea6f2de10525cc4f6a165e6b43b7a94a7e7c6d5a63945be09",
-          "version": "2.1.0-r6a",
-          "source": "Truth-Lens 乾淨重訓（hfl/chinese-roberta-wwm-ext + 2022 前多語域公開語料 + 開源權重／DeepSeek 官方 API A-gen + 低誤報專精損失）",
+          "max_length": 384,
+          "url": "https://github.com/hauchiehlin-ops/TruthLens-models/releases/download/v3.0-384tok/truthlens_zh_clean_r8d_384_int8.onnx",
+          "tokenizer_url": "https://github.com/hauchiehlin-ops/TruthLens-models/releases/download/v3.0-384tok/truthlens_zh_clean_r8d_384_tokenizer.json",
+          "page_url": "https://github.com/hauchiehlin-ops/TruthLens-models/releases/tag/v3.0-384tok",
+          "sha256": "4b89926193d2c631b4f578790c0dded392ffe2432cd0deb3f1e3c483db0119e7",
+          "version": "3.0.0-r8d-384",
+          "source": "Truth-Lens 乾淨重訓（hfl/chinese-roberta-wwm-ext 12 層 × 384-tok + 2022 前多語域散文語料 + DeepSeek 官方 API A-gen + 低誤報專精損失）",
           "license": "Apache-2.0（權重與訓練流程可商業發行）",
           "ai_label_index": 1,
-          "ai_evidence_threshold": 0.842299,
-          "note": "R6A 強化版（dev@0.80% 門檻 p=0.8423）：全三集嚴格守住真人誤報上界 u95 ≤ 1.0%（DetectRL-X 0.68%、NLPCC 0.40%、HC3 0.94%），三集實測召回大幅提升至 30.5% / 39.9% / 46.7%（平均 39.0%）。",
+          "ai_evidence_threshold": 0.815451,
+          "note": "輕量 12 層 384-token 長上下文版（98 MB 自動安裝，dev@0.20% 校準門檻 p=0.8155）：全三集嚴格守住 u95 ≤ 0.94%（DRX 0.40%、NLPCC 0.59%、HC3 0.94%），實測召回 40.5% / 48.1% / 52.1%（平均 46.9%）。",
           "domains": [
             {
               "domain": "general",
@@ -102,11 +104,11 @@
               "register": "multi_model_news_essay",
               "ai_documents": 1500,
               "human_documents": 1500,
-              "recall": 0.3053,
-              "fpr": 0.00333,
-              "fpr_upper_95": 0.00683,
+              "recall": 0.4047,
+              "fpr": 0.00133,
+              "fpr_upper_95": 0.00402,
               "independent": true,
-              "source": "training/validation/r6a_zh_en_results.json"
+              "source": "training/validation/r8d_zh_en_results.json"
             },
             {
               "domain": "creative",
@@ -115,11 +117,11 @@
               "register": "essay_prose",
               "ai_documents": 1500,
               "human_documents": 1500,
-              "recall": 0.3993,
-              "fpr": 0.00133,
-              "fpr_upper_95": 0.00402,
+              "recall": 0.4813,
+              "fpr": 0.00267,
+              "fpr_upper_95": 0.00593,
               "independent": true,
-              "source": "training/validation/r6a_zh_en_results.json"
+              "source": "training/validation/r8d_zh_en_results.json"
             },
             {
               "domain": "general",
@@ -128,37 +130,38 @@
               "register": "assistant_qa",
               "ai_documents": 1500,
               "human_documents": 1500,
-              "recall": 0.4667,
+              "recall": 0.5207,
               "fpr": 0.00533,
               "fpr_upper_95": 0.00944,
               "independent": true,
-              "source": "training/validation/r6a_zh_en_results.json"
+              "source": "training/validation/r8d_zh_en_results.json"
             }
           ]
         },
         {
           "id": "truthlens-en-clean-r5b-int8",
-          "name": "英文 AI 文字偵測器（無侵權保守版・INT8）",
+          "name": "英文 AI 文字偵測器（長上下文 R9A・INT8）",
           "backend": "transformer",
           "tokenizer": "roberta-bpe",
           "languages": [
             "en"
           ],
           "quant": "int8",
-          "size_bytes": 125464274,
+          "size_bytes": 125464275,
           "min_ram_mb": 2048,
           "tier": "low",
           "install": "auto",
-          "url": "https://github.com/hauchiehlin-ops/TruthLens-models/releases/download/v2-clean-conservative/truthlens_en_clean_r5b_int8.onnx",
-          "tokenizer_url": "https://github.com/hauchiehlin-ops/TruthLens-models/releases/download/v2-clean-conservative/truthlens_en_clean_r5b_tokenizer.json",
-          "page_url": "https://github.com/hauchiehlin-ops/TruthLens-models/releases/tag/v2-clean-conservative",
-          "sha256": "557dced166d32e7bec6253defbe458ea7470a45b2509e17e174c25ff28335dc9",
-          "version": "2.0.0-r5b-conservative",
-          "source": "Truth-Lens 乾淨重訓（FacebookAI/roberta-base + 2022 前公開語料 + 開源權重／DeepSeek 官方 API A-gen）",
+          "max_length": 384,
+          "url": "https://github.com/hauchiehlin-ops/TruthLens-models/releases/download/v3.0-384tok/truthlens_en_clean_r9a_384_int8.onnx",
+          "tokenizer_url": "https://github.com/hauchiehlin-ops/TruthLens-models/releases/download/v3.0-384tok/truthlens_en_clean_r9a_384_tokenizer.json",
+          "page_url": "https://github.com/hauchiehlin-ops/TruthLens-models/releases/tag/v3.0-384tok",
+          "sha256": "90fc45ab40ec129f77126c24add3fd6b74f23c7672bf8da1df77fa0f4f11dad2",
+          "version": "3.0.0-r9a-384",
+          "source": "Truth-Lens 乾淨重訓（FacebookAI/roberta-base × 384-tok + 2022 前多語域散文語料 + Qwen3-30B／DeepSeek 官方 API A-gen + 低誤報專精損失）",
           "license": "MIT（底座 RoBERTa + 可商業發行訓練語料）",
           "ai_label_index": 1,
-          "ai_evidence_threshold": 0.985806,
-          "note": "首版高精準保守型（dev@0.50% 門檻 p=0.9858）：全外部集嚴格守住真人誤報上界 u95 ≤ 1.0%（DACTYL+MAGE 0.94%、RAID-none 0.59%），偏保守少誤判；高召回升級版將透過熱更新無縫替換。",
+          "ai_evidence_threshold": 0.996509,
+          "note": "英文 12 層 384-token 長上下文版（dev@0.25% 門檻 p=0.9965）：雙集嚴格守住 u95 ≤ 0.86%（DACTYL+MAGE 0.86%、RAID 0.18%），實測召回 27.9% / 23.4%（平均 25.7%）。",
           "domains": [
             {
               "domain": "general",
@@ -167,11 +170,11 @@
               "register": "multi_domain_en",
               "ai_documents": 1500,
               "human_documents": 1500,
-              "recall": 0.2793,
-              "fpr": 0.00533,
-              "fpr_upper_95": 0.00944,
+              "recall": 0.2787,
+              "fpr": 0.00467,
+              "fpr_upper_95": 0.00858,
               "independent": true,
-              "source": "training/validation/r5b_zh_en_results.json"
+              "source": "training/validation/r9a_zh_en_results.json"
             },
             {
               "domain": "general",
@@ -180,11 +183,11 @@
               "register": "multi_model_en",
               "ai_documents": 1500,
               "human_documents": 1500,
-              "recall": 0.23,
-              "fpr": 0.00267,
-              "fpr_upper_95": 0.00593,
+              "recall": 0.234,
+              "fpr": 0.0,
+              "fpr_upper_95": 0.0018,
               "independent": true,
-              "source": "training/validation/r5b_zh_en_results.json"
+              "source": "training/validation/r9a_zh_en_results.json"
             }
           ]
         }
