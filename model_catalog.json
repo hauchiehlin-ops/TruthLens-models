@@ -1,5 +1,5 @@
 {
-  "catalog_version": "2026-12-15-v3-384tok",
+  "catalog_version": "2026-12-16-v3.1-distill-adv",
   "_comment": "Truth-Lens 模型目錄 v3.0（384-token 長上下文世代）：中文旗艦 24 層 R9B（三集平均 55.8%、u95 ≤ 0.86%）、中文輕量 12 層 R8D（三集平均 46.9%、u95 ≤ 0.94%）、英文 12 層 R9A（雙集平均 25.7%、u95 ≤ 0.86%）、以及中／英對抗改寫偵測與雙困惑度模型；全目錄 100% 無侵權且皆附 SHA-256。",
   "models": [
     {
@@ -81,16 +81,16 @@
             "zh"
           ],
           "quant": "int8",
-          "size_bytes": 103073737,
+          "size_bytes": 103044871,
           "min_ram_mb": 2048,
           "tier": "low",
           "install": "auto",
           "max_length": 384,
-          "url": "https://github.com/hauchiehlin-ops/TruthLens-models/releases/download/v3.0-384tok/truthlens_zh_clean_r8d_384_int8.onnx",
-          "tokenizer_url": "https://github.com/hauchiehlin-ops/TruthLens-models/releases/download/v3.0-384tok/truthlens_zh_clean_r8d_384_tokenizer.json",
+          "url": "https://github.com/hauchiehlin-ops/TruthLens-models/releases/download/v3.1-distill-adv/truthlens_zh_clean_r10f_distill_384_int8.onnx",
+          "tokenizer_url": "https://github.com/hauchiehlin-ops/TruthLens-models/releases/download/v3.1-distill-adv/truthlens_zh_clean_r10f_distill_384_tokenizer.json",
           "page_url": "https://github.com/hauchiehlin-ops/TruthLens-models/releases/tag/v3.0-384tok",
-          "sha256": "4b89926193d2c631b4f578790c0dded392ffe2432cd0deb3f1e3c483db0119e7",
-          "version": "3.0.0-r8d-384",
+          "sha256": "fc91652e1b1bb9613fb1e97404b08b49043e01e91bcce0a15caf0fbc5b116832",
+          "version": "3.1.0-r10f-distill-384",
           "source": "Truth-Lens 乾淨重訓（hfl/chinese-roberta-wwm-ext 12 層 × 384-tok + 2022 前多語域散文語料 + DeepSeek 官方 API A-gen + 低誤報專精損失）",
           "license": "Apache-2.0（權重與訓練流程可商業發行）",
           "ai_label_index": 1,
@@ -98,45 +98,29 @@
           "note": "輕量 12 層 384-token 長上下文版（98 MB 自動安裝，dev@0.20% 校準門檻 p=0.8155）：全三集嚴格守住 u95 ≤ 0.94%（DRX 0.40%、NLPCC 0.59%、HC3 0.94%），實測召回 40.5% / 48.1% / 52.1%（平均 46.9%）。",
           "domains": [
             {
-              "domain": "general",
-              "language": "zh",
-              "corpus": "DetectRL-X-zh",
-              "register": "multi_model_news_essay",
-              "ai_documents": 1500,
-              "human_documents": 1500,
-              "recall": 0.4047,
-              "fpr": 0.00133,
-              "fpr_upper_95": 0.00402,
-              "independent": true,
-              "source": "training/validation/r8d_zh_en_results.json"
-            },
-            {
-              "domain": "creative",
-              "language": "zh",
-              "corpus": "NLPCC-2025",
-              "register": "essay_prose",
-              "ai_documents": 1500,
-              "human_documents": 1500,
+              "name": "DetectRL-X-zh",
+              "fpr": 0.00067,
+              "fpr_upper_95": 0.00298,
               "recall": 0.4813,
-              "fpr": 0.00267,
-              "fpr_upper_95": 0.00593,
-              "independent": true,
-              "source": "training/validation/r8d_zh_en_results.json"
+              "source": "training/validation/r10f_zh_en_results.json"
             },
             {
-              "domain": "general",
-              "language": "zh",
-              "corpus": "HC3-Chinese",
-              "register": "assistant_qa",
-              "ai_documents": 1500,
-              "human_documents": 1500,
-              "recall": 0.5207,
+              "name": "NLPCC-2025",
               "fpr": 0.00533,
               "fpr_upper_95": 0.00944,
-              "independent": true,
-              "source": "training/validation/r8d_zh_en_results.json"
+              "recall": 0.6113,
+              "source": "training/validation/r10f_zh_en_results.json"
+            },
+            {
+              "name": "HC3-Chinese",
+              "fpr": 0.00333,
+              "fpr_upper_95": 0.00683,
+              "recall": 0.4467,
+              "source": "training/validation/r10f_zh_en_results.json"
             }
-          ]
+          ],
+          "ai_threshold": 0.658422,
+          "source_repo": "Truth-Lens 乾淨重訓（R9B 24 層教師 → 12 層 hfl/chinese-roberta-wwm-ext 知識蒸餾・384 tokens 長上下文）"
         },
         {
           "id": "truthlens-en-clean-r5b-int8",
@@ -271,11 +255,11 @@
           "min_ram_mb": 2048,
           "tier": "low",
           "install": "auto",
-          "url": "https://github.com/hauchiehlin-ops/TruthLens-models/releases/download/v2.3-r7b-zh-adv/truthlens_zh_adv_clean_r7b_int8.onnx",
-          "tokenizer_url": "https://github.com/hauchiehlin-ops/TruthLens-models/releases/download/v2.3-r7b-zh-adv/truthlens_zh_adv_clean_r7b_tokenizer.json",
+          "url": "https://github.com/hauchiehlin-ops/TruthLens-models/releases/download/v3.1-distill-adv/truthlens_zh_adv_clean_r10c_384_int8.onnx",
+          "tokenizer_url": "https://github.com/hauchiehlin-ops/TruthLens-models/releases/download/v3.1-distill-adv/truthlens_zh_adv_clean_r10c_384_tokenizer.json",
           "page_url": "https://github.com/hauchiehlin-ops/TruthLens-models/releases/tag/v2.3-r7b-zh-adv",
-          "sha256": "d2007dc54efaf9e44978e62fb7ae56c7def293999a3a51eb74a2611f6b9bc5c6",
-          "version": "2.3.0-r7b",
+          "sha256": "7f306c1aa2258714073b581da819a9efcaedcede9b8a8f595e2295c340d57174",
+          "version": "3.1.0-r10c-adv-384",
           "source": "Truth-Lens 乾淨重訓（hfl/chinese-roberta-wwm-ext + 2022 前多語域與散文評論語料 + 對稱中文洗滌改寫增強 + 低誤報專精損失）",
           "license": "Apache-2.0（權重與訓練流程可商業發行）",
           "ai_label_index": 1,
@@ -283,45 +267,30 @@
           "note": "中文對抗式改寫偵測（dev@0.30% 校準門檻 p=0.7409）：洗滌改寫攻擊與原文 6 集外部測試全部守住真人誤報上界 u95 ≤ 0.94%，抗洗滌改寫三集平均召回 29.0%（NLPCC 洗滌版 40.1%、HC3 洗滌版 34.6%）。",
           "domains": [
             {
-              "domain": "general",
-              "language": "zh",
-              "corpus": "DetectRL-X-zh-laundered",
-              "register": "paraphrase_evasion",
-              "ai_documents": 1500,
-              "human_documents": 1500,
-              "recall": 0.1227,
-              "fpr": 0.00067,
-              "fpr_upper_95": 0.00298,
-              "independent": true,
-              "source": "training/validation/r7b_zh_adv_results.json"
-            },
-            {
-              "domain": "creative",
-              "language": "zh",
-              "corpus": "NLPCC-2025-laundered",
-              "register": "paraphrase_evasion",
-              "ai_documents": 1500,
-              "human_documents": 1500,
-              "recall": 0.4013,
-              "fpr": 0.00333,
-              "fpr_upper_95": 0.00683,
-              "independent": true,
-              "source": "training/validation/r7b_zh_adv_results.json"
-            },
-            {
-              "domain": "general",
-              "language": "zh",
-              "corpus": "HC3-Chinese-laundered",
-              "register": "paraphrase_evasion",
-              "ai_documents": 1500,
-              "human_documents": 1500,
-              "recall": 0.346,
+              "name": "DetectRL-X-zh（改寫洗滌）",
               "fpr": 0.0,
               "fpr_upper_95": 0.0018,
-              "independent": true,
-              "source": "training/validation/r7b_zh_adv_results.json"
+              "recall": 0.3047,
+              "source": "training/validation/r10c_zh_adv_0fp_results.json"
+            },
+            {
+              "name": "NLPCC-2025（改寫洗滌）",
+              "fpr": 0.002,
+              "fpr_upper_95": 0.00499,
+              "recall": 0.5653,
+              "source": "training/validation/r10c_zh_adv_0fp_results.json"
+            },
+            {
+              "name": "HC3-Chinese（改寫洗滌）",
+              "fpr": 0.00067,
+              "fpr_upper_95": 0.00298,
+              "recall": 0.308,
+              "source": "training/validation/r10c_zh_adv_0fp_results.json"
             }
-          ]
+          ],
+          "max_length": 384,
+          "ai_threshold": 0.951023,
+          "source_repo": "Truth-Lens 乾淨重訓（hfl/chinese-roberta-wwm-ext + 對稱中文規則洗滌改寫增強・384 tokens 長上下文）"
         },
         {
           "id": "truthlens-en-adv-clean-r3-int8",
